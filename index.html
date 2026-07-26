@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Baran City — мини-GTA</title>
+<style>
+  html,body{margin:0;padding:0;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif;user-select:none}
+  canvas{display:block}
+  #minimap{position:fixed;left:14px;top:14px;border:2px solid rgba(255,255,255,.55);border-radius:6px;background:#111;z-index:5}
+  #hud-right{position:fixed;right:16px;top:14px;text-align:right;z-index:5}
+  #stars{font-size:26px;color:#ffd23e;text-shadow:0 0 6px #000, 0 2px 2px #000;letter-spacing:3px;height:32px}
+  #hpbar{width:170px;height:14px;background:rgba(0,0,0,.55);border:1px solid #fff;border-radius:3px;margin:6px 0 6px auto}
+  #hp{height:100%;width:100%;background:#37c24a;border-radius:2px;transition:width .15s}
+  #money{font-size:22px;font-weight:bold;color:#7dde6a;text-shadow:0 2px 2px #000}
+  #speed{position:fixed;right:18px;bottom:16px;font-size:20px;color:#fff;text-shadow:0 2px 3px #000;z-index:5}
+  #hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:17px;color:#fff;
+        background:rgba(0,0,0,.45);padding:6px 14px;border-radius:6px;z-index:5;white-space:nowrap}
+  #hint:empty{display:none}
+  #crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:22px;
+             text-shadow:0 0 4px #000;z-index:5;display:none;pointer-events:none}
+  #wasted{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;
+          background:rgba(60,0,0,.45);color:#e8e8e8;font-size:9vw;font-weight:900;letter-spacing:.1em;
+          text-shadow:0 6px 18px #000;font-family:Georgia,serif}
+  #overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+           z-index:10;background:rgba(10,12,20,.62);color:#fff;text-align:center;cursor:pointer}
+  #overlay h1{font-size:56px;margin:0 0 8px;letter-spacing:.08em;text-shadow:0 4px 12px #000}
+  #overlay h1 span{color:#ffd23e}
+  #overlay p{margin:4px 0;font-size:17px;color:#d7dce6}
+  #overlay .click{margin-top:22px;font-size:22px;color:#7dde6a;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<canvas id="minimap" width="150" height="150"></canvas>
+<div id="hud-right">
+  <div id="stars"></div>
+  <div id="hpbar"><div id="hp"></div></div>
+  <div id="money">$0</div>
+</div>
+<div id="speed"></div>
+<div id="hint"></div>
+<div id="crosshair">+</div>
+<div id="wasted">ПОТРАЧЕНО</div>
+<div id="overlay">
+  <h1>BARAN <span>CITY</span></h1>
+  <p>WASD — движение &nbsp;•&nbsp; мышь — камера &nbsp;•&nbsp; Shift — бег</p>
+  <p>E — сесть в машину / выйти &nbsp;•&nbsp; Space — ручной тормоз</p>
+  <p>ЛКМ — стрелять (пешком) &nbsp;•&nbsp; собирай <b style="color:#7dde6a">$</b>, уходи от полиции</p>
+  <p class="click">Кликни, чтобы играть</p>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
